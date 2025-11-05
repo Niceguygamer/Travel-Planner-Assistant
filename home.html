@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" size="300x250" href="Assets/Images/Finallll Owlyyy.png">   
+    <title>WanderWise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+     <link rel="stylesheet" href="Assets/fontawesome/fontawesome-free-7.1.0-web/fontawesome-free-7.1.0-web/css/all.min.css66">
+
+
+</head>
+<body>
+    <!-- Login Container -->
+    <div id="login-container" class="auth-container">
+        <div class="logo-container">
+            <img src="Assets/Images/Finallll Owlyyy.png" alt="WanderWise Logo" class="auth-logo">
+        </div>
+        <div id="login-error" class="error-message hidden"></div>
+        <input type="text" id="login-username" class="auth-input" placeholder="Username">
+        <input type="password" id="login-password" class="auth-input" placeholder="Password">
+        <button type="button" id="login-btn" class="auth-btn">Login</button>
+        <div class="auth-link">
+            Don't have an account? <a href="#" id="show-register">Register</a>
+        </div>
+    </div>
+
+    <!-- Register Container -->
+    <div id="register-container" class="auth-container hidden">
+        <div class="logo-container">
+            <img src="Assets/Images/Finallll Owlyyy.png" alt="WanderWise Logo" class="auth-logo">
+        </div>
+        <h2>Create Account</h2>
+        <div id="register-error" class="error-message hidden"></div>
+        <div id="register-success" class="success-message hidden"></div>
+        <input type="text" id="register-username" class="auth-input" placeholder="Username">
+        <input type="password" id="register-password" class="auth-input" placeholder="Password">
+        <input type="password" id="register-confirm-password" class="auth-input" placeholder="Confirm Password">
+        <button type="button" id="register-btn" class="auth-btn">Register</button>
+        <div class="auth-link">
+            Already have an account? <a href="#" id="show-login">Login</a>
+        </div>
+    </div>
+
+    <!-- Trip Selection Screen -->
+    <div id="trip-selection-screen" class="hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <h2 style="margin: 0;"><i class="fas fa-suitcase"></i> Your Trips</h2>
+            <button type="button" id="logout-from-trips-btn" class="logout-btn header-btn">Logout</button>
+        </div>
+        <p>Select a trip to continue or create a new one</p>
+        <div id="trips-container"></div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="main-app">
+        <div class="main-header">
+            <div class="main-header-left">
+                <img src="Assets/Images/Finallll Owlyyy.png" alt="WanderWise" class="main-header-logo">
+                <h1>Travel Planner</h1>
+            </div>
+            <div class="user-info">
+                <span>Welcome, <strong id="current-user"></strong>!</span>
+                <button type="button" id="home-btn" class="header-btn"><i class="fas fa-home"></i> Home</button>
+                <button type="button" id="logout-btn" class="header-btn">Logout</button>
+            </div>
+        </div>
+
+        <div id="progress-bar">
+            <div class="step active">Trip</div>
+            <div class="step">Activities</div>
+            <div class="step">Budget</div>
+            <div class="step">Packing</div>
+            <div class="step">Alerts</div>
+            <div class="step">Share</div>
+            <div class="step">Dashboard</div>
+        </div>
+
+        <!-- View 1: Trip Setup -->
+        <div id="view-trip" class="view-container active">
+            <h2>🗺️ Plan Your Trip</h2>
+            <p>Let's start by setting up the basics of your trip.</p>
+            <div class="input-group">
+                <label>Where are you going?</label>
+                <input type="text" id="trip-destination-input" placeholder="e.g., Paris, Tokyo, Boracay">
+            </div>
+            <div class="input-group">
+                <label>When?</label>
+                <input type="date" id="trip-date-input">
+            </div>
+            <div class="nav-buttons">
+                <button type="button" class="prev-btn" style="visibility: hidden;">Previous</button>
+                <button type="button" id="start-planning-btn" class="next-btn">Start Planning →</button>
+            </div>
+        </div>
+
+        <!-- View 2: Activities -->
+        <div id="view-activity" class="view-container">
+            <h2>🎯 Plan Activities</h2>
+            <p>What would you like to do on your trip?</p>
+            <div class="add-item-form">
+                <input type="text" id="activity-name-input" placeholder="Activity name">
+                <input type="time" id="activity-time-input" placeholder="Time">
+            </div>
+            <div id="activity-list"></div>
+            <div class="nav-buttons">
+                <button type="button" class="prev-btn">← Previous</button>
+                <button type="button" class="next-btn">Next →</button>
+            </div>
+        </div>
+
+        <!-- View 3: Budget -->
+        <div id="view-budget" class="view-container">
+            <h2>💰 Set Your Budget</h2>
+            <p>Track your expected expenses. (Press Enter to add quickly)</p>
+            <div class="add-item-form">
+                <input type="text" id="budget-name-input" placeholder="Expense name">
+                <input type="number" id="budget-amount-input" placeholder="Amount (₱)">
+            </div>
+            <div id="budget-list"></div>
+            <div class="nav-buttons">
+                <button type="button" class="prev-btn">← Previous</button>
+                <button type="button" class="next-btn">Next →</button>
+            </div>
+        </div>
+
+        <!-- View 4: Packing List -->
+        <div id="view-packing" class="view-container">
+            <h2>🎒 Packing Checklist</h2>
+            <p id="packing-destination-text">Smart AI-powered packing suggestions for your destination</p>
+            <div id="packing-suggestions-container"></div>
+            <div class="nav-buttons">
+                <button type="button" class="prev-btn">← Previous</button>
+                <button type="button" class="next-btn">Next →</button>
+            </div>
+        </div>
+
+        <!-- View 5: Cultural Alerts -->
+        <div id="view-alerts" class="view-container">
+            <h2>⚠️ Cultural Tips & Alerts</h2>
+            <p>Important AI-generated information about your destination</p>
+            <div class="alert-box">
+                <h3><i class="fas fa-info-circle"></i> Cultural Tips</h3>
+                <p id="cultural-tip-text">Loading AI-powered cultural insights...</p>
+            </div>
+            <div class="nav-buttons">
+                <button type="button" class="prev-btn">← Previous</button>
+                <button type="button" class="next-btn">Next →</button>
+            </div>
+        </div>
+
+        <!-- View 6: Email & Share -->
+        <div id="view-email" class="view-container">
+            <h2>📧 Share Your Trip</h2>
+            <p>Invite others to join your adventure!</p>
+            <div class="share-section">
+                <h3>Share Link</h3>
+                <input type="text" id="share-link-input" readonly>
+                <button type="button" id="copy-link-btn">Copy Link</button>
+            </div>
+            <div class="nav-buttons">
+                <button type="button" class="prev-btn">← Previous</button>
+                <button type="button" class="next-btn">Finish →</button>
+            </div>
+        </div>
+
+        <!-- View 7: Dashboard -->
+        <div id="view-dashboard" class="view-container">
+            <h2>📊 Trip Dashboard</h2>
+            <button type="button" id="join-trip-btn" style="display: none;">Join This Trip</button>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card" id="summary-members">
+                    <h3><i class="fas fa-users"></i> Team Members</h3>
+                    <div class="item-list"></div>
+                </div>
+                <div class="dashboard-card" id="summary-activities">
+                    <h3><i class="fas fa-calendar-check"></i> Activities</h3>
+                    <div class="item-list"></div>
+                </div>
+                <div class="dashboard-card" id="summary-budget">
+                    <h3><i class="fas fa-wallet"></i> Budget</h3>
+                    <div class="item-list"></div>
+                </div>
+            </div>
+
+            <div class="dashboard-ai-section">
+                <h3><i class="fas fa-suitcase"></i> Packing List <span class="ai-badge">AI</span></h3>
+                <div id="dashboard-packing-content" class="ai-content">
+                    <p style="color: #999; text-align: center;">Packing suggestions will appear here</p>
+                </div>
+            </div>
+
+            <div class="dashboard-ai-section">
+                <h3><i class="fas fa-info-circle"></i> Cultural Tips <span class="ai-badge">AI</span></h3>
+                <div id="dashboard-cultural-content" class="ai-content">
+                    <p style="color: #999; text-align: center;">Cultural tips will appear here</p>
+                </div>
+            </div>
+
+            <div class="journal-section">
+                <h3><i class="fas fa-book"></i> Travel Journal</h3>
+                <div id="journal-list"></div>
+                <div class="journal-input-section">
+                    <textarea id="journal-input" placeholder="Write your travel thoughts and experiences..."></textarea>
+                    <button type="button" id="send-journal-btn">Add Entry</button>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button type="button" class="prev-btn">← Previous</button>
+                <button type="button" class="next-btn" style="visibility: hidden;">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://127.0.0.1:8080/api';
+        const OLLAMA_URL = 'http://localhost:11434/api/generate';
+        const OLLAMA_MODEL = 'gemma3:1b';
+
+        let isLoadingPackingSuggestions = false;
+        let isLoadingCulturalTips = false;
+        let navigationLocked = false;
+
+        let tripDataCache = {
+            packingSuggestions: null,
+            culturalTips: null
+        };
+
+        let currentStep = 0;
+        let currentTripId = null;
+        let currentUser = null;
+
+        async function apiCall(endpoint, method = 'GET', data = null) {
+            const options = {
+                method: method,
+                headers: { 'Content-Type': 'application/json' }
+            };
+            
+            if (data) {
+                options.body = JSON.stringify(data);
+            }
+            
+            const response = await fetch(API_BASE_URL + endpoint, options);
+            return await response.json();
+        }
+
+        async function checkOllamaAvailable() {
+            try {
+                const response = await fetch('http://localhost:11434/api/tags', {
+                    method: 'GET'
+                });
+                return response.ok;
+            } catch (error) {
+                return false;
+            }
+        }
+
+        async function callOllama(prompt) {
+            try {
+                const response = await fetch(OLLAMA_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        model: OLLAMA_MODEL,
+                        prompt: prompt,
+                        stream: false,
+                        options: {
+                            temperature: 0.7,
+                            num_predict: 400
+                        }
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Ollama returned status ${response.status}`);
+                }
+
+                const data = await response.json();
+                
+                if (!data.response) {
+                    throw new Error('No response from Ollama');
+                }
+                
+                return data.response;
+            } catch (error) {
+                console.error('Ollama API Error:', error);
+                throw error;
+            }
+        }
+
+        function saveSession() {
+            if (currentUser) {
+                localStorage.setItem('currentUser', currentUser);
+                if (currentTripId) {
+                    localStorage.setItem('currentTripId', currentTripId);
+                }
+                localStorage.setItem('currentStep', currentStep.toString());
+            }
+        }
+
+        function loadSession() {
+            const savedUser = localStorage.getItem('currentUser');
+            const savedTripId = localStorage.getItem('currentTripId');
+            const isCreatingTrip = localStorage.getItem('isCreatingTrip');
+            const savedStep = localStorage.getItem('currentStep');
+            
+            if (savedUser) {
+                currentUser = savedUser;
+                
+                if (isCreatingTrip === 'true' && savedTripId) {
+                    currentTripId = savedTripId;
+                    if (savedStep) {
+                        currentStep = parseInt(savedStep);
+                    }
+                    showApp(currentUser);
+                    
+                    const steps = ['view-trip', 'view-activity', 'view-budget', 'view-packing', 'view-alerts', 'view-email', 'view-dashboard'];
+                    if (currentStep >= 0 && currentStep < steps.length) {
+                        showView(steps[currentStep]);
+                        
+                        // Load data for current view
+                        if (steps[currentStep] === 'view-dashboard') {
+                            loadDashboard();
+                        } else if (steps[currentStep] === 'view-activity') {
+                            loadActivities();
+                        } else if (steps[currentStep] === 'view-budget') {
+                            loadBudgetItems();
+                        }
+                    }
+                    return;
+                }
+                
+                showTripSelection();
+            }
+        }
+
+        function clearSession() {
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('currentTripId');
+            localStorage.removeItem('isCreatingTrip');
+            localStorage.removeItem('currentStep');
+            currentUser = null;
+            currentTripId = null;
+            tripDataCache.packingSuggestions = null;
+            tripDataCache.culturalTips = null;
+            location.reload();
+        }
+
+        function goHome() {
+            localStorage.removeItem('isCreatingTrip');
+            localStorage.removeItem('currentStep');
+            currentTripId = null;
+            currentStep = 0;
+            tripDataCache.packingSuggestions = null;
+            tripDataCache.culturalTips = null;
+            showTripSelection();
+        }
+
+        function showView(viewId) {
+            document.querySelectorAll('.view-container').forEach(v => v.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            
+            document.querySelectorAll('#progress-bar .step').forEach((step, index) => {
+                step.classList.toggle('active', index <= currentStep);
+            });
+        }
+
+        function showLogin() {
+            document.getElementById('login-container').classList.remove('hidden');
+            document.getElementById('register-container').classList.add('hidden');
+            document.getElementById('trip-selection-screen').classList.add('hidden');
+            document.getElementById('login-error').classList.add('hidden');
+        }
+
+        function showRegister() {
+            document.getElementById('register-container').classList.remove('hidden');
+            document.getElementById('login-container').classList.add('hidden');
+            document.getElementById('trip-selection-screen').classList.add('hidden');
+            document.getElementById('register-error').classList.add('hidden');
+            document.getElementById('register-success').classList.add('hidden');
+        }
+
+        async function showTripSelection() {
+            if (currentUser) {
+                localStorage.setItem('currentUser', currentUser);
+            }
+            
+            document.getElementById('login-container').classList.add('hidden');
+            document.getElementById('register-container').classList.add('hidden');
+            document.getElementById('trip-selection-screen').classList.remove('hidden');
+            document.getElementById('main-app').classList.remove('active');
+
+            const trips = await apiCall(`/users/${currentUser}/trips`);
+            const container = document.getElementById('trips-container');
+            
+            if (trips.length === 0) {
+                container.innerHTML = `
+                    <div class="no-trips-message">
+                        <i class="fas fa-suitcase"></i>
+                        <h3>No trips yet!</h3>
+                        <p>Click below to create your first trip</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = '<div class="trip-cards-grid"></div>';
+                const grid = container.querySelector('.trip-cards-grid');
+                
+                trips.forEach(trip => {
+                    const card = document.createElement('div');
+                    card.className = 'trip-card';
+                    card.innerHTML = `
+                        <button type="button" class="delete-trip-btn" onclick="event.stopPropagation(); deleteTrip('${trip.id}')" title="Delete trip">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <h3><i class="fas fa-map-marker-alt"></i> ${trip.destination}</h3>
+                        <p class="trip-date"><i class="fas fa-calendar"></i> ${trip.date}</p>
+                        <p><i class="fas fa-user"></i> Created by ${trip.owner}</p>
+                    `;
+                    card.addEventListener('click', () => loadTrip(trip.id));
+                    grid.appendChild(card);
+                });
+            }
+
+            const grid = container.querySelector('.trip-cards-grid') || container;
+            const createCard = document.createElement('div');
+            createCard.className = 'trip-card create-new-trip-card';
+            createCard.innerHTML = `
+                <i class="fas fa-plus-circle"></i>
+                <span>Create New Trip</span>
+            `;
+            createCard.addEventListener('click', () => showApp(currentUser));
+            if (grid.tagName === 'DIV' && grid.className.includes('trip-cards-grid')) {
+                grid.appendChild(createCard);
+            } else {
+                const newGrid = document.createElement('div');
+                newGrid.className = 'trip-cards-grid';
+                newGrid.appendChild(createCard);
+                container.appendChild(newGrid);
+            }
+        }
+
+        async function deleteTrip(tripId) {
+            if (!confirm('Are you sure you want to delete this trip? This action cannot be undone.')) {
+                return;
+            }
+            
+            const result = await apiCall(`/trips/${tripId}`, 'DELETE');
+            
+            if (result.success) {
+                showTripSelection();
+            } else {
+                alert('Failed to delete trip. Please try again.');
+            }
+        }
+
+        async function loadTrip(tripId) {
+            currentTripId = tripId;
+            localStorage.setItem('isCreatingTrip', 'true');
+            saveSession();
+            
+            const trip = await apiCall(`/trips/${tripId}`);
+            
+            document.getElementById('trip-destination-input').value = trip.destination || '';
+            document.getElementById('trip-date-input').value = trip.date || '';
+            
+            if (trip.packingSuggestions) {
+                tripDataCache.packingSuggestions = trip.packingSuggestions;
+            }
+            if (trip.culturalTips) {
+                tripDataCache.culturalTips = trip.culturalTips;
+            }
+            
+            showApp(currentUser);
+            currentStep = 6;
+            showView('view-dashboard');
+            await loadDashboard();
+        }
+
+        function showApp(username) {
+            if (!username) {
+                username = localStorage.getItem('currentUser');
+            }
+            
+            if (!username) {
+                console.error('No username available');
+                showLogin();
+                return;
+            }
+            
+            document.getElementById('login-container').classList.add('hidden');
+            document.getElementById('register-container').classList.add('hidden');
+            document.getElementById('trip-selection-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.add('active');
+            document.getElementById('current-user').textContent = username;
+            currentUser = username;
+            localStorage.setItem('isCreatingTrip', 'true');
+            saveSession();
+        }
+
+        function showError(elementId, message) {
+            const el = document.getElementById(elementId);
+            el.textContent = message;
+            el.classList.remove('hidden');
+        }
+
+        function displayActivities(activities) {
+            const list = document.getElementById('activity-list');
+            list.innerHTML = '';
+            activities.forEach(activity => {
+                const item = document.createElement('div');
+                item.className = 'list-item';
+                item.innerHTML = `<span>${activity.name}</span> <span>${activity.time || ''}</span>`;
+                list.appendChild(item);
+            });
+        }
+
+        function displayBudgetItems(items) {
+            const list = document.getElementById('budget-list');
+            list.innerHTML = '';
+            items.forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'list-item';
+                el.innerHTML = `<span>${item.name}</span> <span>₱${item.amount.toFixed(2)}</span>`;
+                list.appendChild(el);
+            });
+        }
+
+        async function displayPackingSuggestions() {
+            const container = document.getElementById('packing-suggestions-container');
+            
+            if (isLoadingPackingSuggestions) {
+                return;
+            }
+            
+            if (tripDataCache.packingSuggestions) {
+                container.innerHTML = '';
+                displaySuggestionsInContainer(container, tripDataCache.packingSuggestions, true);
+                return;
+            }
+            
+            if (!currentTripId) {
+                container.innerHTML = '<p style="color: #ff6b6b; text-align: center;">Error: No trip found. Please go back and create a trip first.</p>';
+                return;
+            }
+            
+            const trip = await apiCall(`/trips/${currentTripId}`);
+            
+            if (!trip || !trip.destination) {
+                container.innerHTML = '<p style="color: #ff6b6b; text-align: center;">Error: Could not load trip data.</p>';
+                return;
+            }
+            
+            if (trip.packingSuggestions) {
+                tripDataCache.packingSuggestions = trip.packingSuggestions;
+                container.innerHTML = '';
+                displaySuggestionsInContainer(container, trip.packingSuggestions, true);
+                return;
+            }
+            
+            isLoadingPackingSuggestions = true;
+            
+            document.getElementById('packing-destination-text').textContent = 
+                `AI-powered packing suggestions for ${trip.destination}`;
+
+            container.innerHTML = `
+                <div class="ai-loading">
+                    <i class="fas fa-brain"></i>
+                    <p>AI is thinking about what you should pack for ${trip.destination}...</p>
+                </div>
+            `;
+
+            const ollamaAvailable = await checkOllamaAvailable();
+            
+            if (!ollamaAvailable) {
+                const suggestions = {
+                    essentials: ["Passport", "Wallet/Cash", "Phone & Charger", "Travel Insurance", "Medications"],
+                    clothing: ["Comfortable shoes", "Versatile outfits", "Light jacket", "Underwear & socks"],
+                    accessories: ["Travel adapter", "Sunglasses", "Day bag", "Toiletries"],
+                    extras: ["Camera", "Books/entertainment", "Snacks", "Reusable water bottle"]
+                };
+                
+                container.innerHTML = `
+                    <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
+                        <i class="fas fa-exclamation-triangle" style="color: #856404;"></i> 
+                        <strong style="color: #856404;">Ollama AI is not available</strong>
+                        <p style="color: #856404; margin: 5px 0 0 0; font-size: 0.9em;">
+                            Showing default suggestions.
+                        </p>
+                    </div>
+                `;
+                
+                tripDataCache.packingSuggestions = suggestions;
+                await apiCall(`/trips/${currentTripId}/packing`, 'POST', { suggestions });
+                displaySuggestionsInContainer(container, suggestions, false);
+                isLoadingPackingSuggestions = false;
+                return;
+            }
+
+            try {
+                const prompt = `Create a packing list for ${trip.destination}. Respond with ONLY a JSON object (no markdown, no code blocks, no extra text):
+
+{"essentials":["item1","item2","item3","item4","item5"],"clothing":["item1","item2","item3","item4","item5"],"accessories":["item1","item2","item3","item4"],"extras":["item1","item2","item3","item4"]}
+
+Make items specific to ${trip.destination}'s climate. Only output the JSON, nothing else.`;
+
+                const response = await fetch(OLLAMA_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        model: OLLAMA_MODEL,
+                        prompt: prompt,
+                        stream: false,
+                        options: {
+                            temperature: 0.3,
+                            num_predict: 1500
+                        }
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Ollama returned status ${response.status}`);
+                }
+
+                const data = await response.json();
+                const aiResponse = data.response;
+                
+                if (!aiResponse) {
+                    throw new Error('Empty AI response');
+                }
+
+                let suggestions;
+                try {
+                    let cleanedResponse = aiResponse
+                        .replace(/```json\s*/g, '')
+                        .replace(/```\s*/g, '')
+                        .trim();
+                    
+                    const firstBrace = cleanedResponse.indexOf('{');
+                    const lastBrace = cleanedResponse.lastIndexOf('}');
+                    
+                    if (firstBrace === -1 || lastBrace === -1) {
+                        throw new Error('No JSON object found in response');
+                    }
+                    
+                    const jsonString = cleanedResponse.substring(firstBrace, lastBrace + 1);
+                    
+                    suggestions = JSON.parse(jsonString);
+
+                    if (!suggestions.essentials || !suggestions.clothing || 
+                        !suggestions.accessories || !suggestions.extras) {
+                        throw new Error('Invalid JSON structure from AI');
+                    }
+
+                    suggestions.essentials = Array.isArray(suggestions.essentials) ? suggestions.essentials : [];
+                    suggestions.clothing = Array.isArray(suggestions.clothing) ? suggestions.clothing : [];
+                    suggestions.accessories = Array.isArray(suggestions.accessories) ? suggestions.accessories : [];
+                    suggestions.extras = Array.isArray(suggestions.extras) ? suggestions.extras : [];
+
+                } catch (parseError) {
+                    throw new Error('Could not parse AI response');
+                }
+
+                tripDataCache.packingSuggestions = suggestions;
+                await apiCall(`/trips/${currentTripId}/packing`, 'POST', { suggestions });
+
+                container.innerHTML = '';
+                displaySuggestionsInContainer(container, suggestions, true);
+                isLoadingPackingSuggestions = false;
+
+            } catch (error) {
+                const suggestions = {
+                    essentials: ["Passport", "Wallet/Cash", "Phone & Charger", "Travel Insurance", "Medications"],
+                    clothing: ["Comfortable shoes", "Versatile outfits", "Light jacket", "Underwear & socks"],
+                    accessories: ["Travel adapter", "Sunglasses", "Day bag", "Toiletries"],
+                    extras: ["Camera", "Books/entertainment", "Snacks", "Reusable water bottle"]
+                };
+                
+                container.innerHTML = `
+                    <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
+                        <i class="fas fa-exclamation-triangle" style="color: #856404;"></i> 
+                        <strong style="color: #856404;">AI Error - Using fallback</strong>
+                    </div>
+                `;
+                
+                tripDataCache.packingSuggestions = suggestions;
+                await apiCall(`/trips/${currentTripId}/packing`, 'POST', { suggestions });
+                displaySuggestionsInContainer(container, suggestions, false);
+                isLoadingPackingSuggestions = false;
+            }
+        }
+
+        function displaySuggestionsInContainer(container, suggestions, isAI) {
+            const sections = [
+                { title: 'Essentials', icon: 'fa-check-circle', items: suggestions.essentials || [] },
+                { title: 'Clothing', icon: 'fa-tshirt', items: suggestions.clothing || [] },
+                { title: 'Accessories', icon: 'fa-glasses', items: suggestions.accessories || [] },
+                { title: 'Extras', icon: 'fa-plus-circle', items: suggestions.extras || [] }
+            ];
+
+            sections.forEach(section => {
+                if (section.items && section.items.length > 0) {
+                    const sectionDiv = document.createElement('div');
+                    sectionDiv.className = 'packing-section';
+                    sectionDiv.innerHTML = `<h3><i class="fas ${section.icon}"></i> ${section.title}</h3>`;
+                    
+                    const itemsDiv = document.createElement('div');
+                    itemsDiv.className = 'packing-items';
+                    
+                    section.items.forEach(item => {
+                        const itemDiv = document.createElement('div');
+                        itemDiv.className = 'packing-item';
+                        itemDiv.innerHTML = `<i class="fas fa-check"></i> <span>${item}</span>`;
+                        itemsDiv.appendChild(itemDiv);
+                    });
+                    
+                    sectionDiv.appendChild(itemsDiv);
+                    container.appendChild(sectionDiv);
+                }
+            });
+
+            if (isAI) {
+                const aiCredit = document.createElement('p');
+                aiCredit.style.cssText = 'text-align: center; color: #667eea; margin-top: 20px; font-size: 0.9em;';
+                aiCredit.innerHTML = '<i class="fas fa-robot"></i> Generated by AI';
+                container.appendChild(aiCredit);
+            }
+        }
+
+        async function loadCulturalTip() {
+            const tipElement = document.getElementById('cultural-tip-text');
+            
+            if (isLoadingCulturalTips) {
+                return;
+            }
+            
+            if (tripDataCache.culturalTips) {
+                tipElement.innerHTML = tripDataCache.culturalTips;
+                return;
+            }
+            
+            const trip = await apiCall(`/trips/${currentTripId}`);
+            
+            if (trip.culturalTips) {
+                tripDataCache.culturalTips = trip.culturalTips;
+                tipElement.innerHTML = trip.culturalTips;
+                return;
+            }
+            
+            isLoadingCulturalTips = true;
+            
+            tipElement.innerHTML = '<i class="fas fa-spinner fa-spin"></i> AI is generating cultural insights for ' + trip.destination + '...';
+
+            const ollamaAvailable = await checkOllamaAvailable();
+            
+            if (!ollamaAvailable) {
+                const tipContent = `
+                    <ul style="margin: 10px 0; padding-left: 20px; line-height: 1.6;">
+                        <li style="margin-bottom: 10px;"><strong>Greetings:</strong> Research local customs before your trip</li>
+                        <li style="margin-bottom: 10px;"><strong>Respect:</strong> Be respectful of local traditions and cultural sites</li>
+                        <li style="margin-bottom: 10px;"><strong>Awareness:</strong> Be aware of your surroundings at all times</li>
+                        <li style="margin-bottom: 10px;"><strong>Dress Code:</strong> Dress appropriately for the local culture</li>
+                    </ul>
+                    <div style="background: #fff3cd; padding: 8px; border-radius: 5px; margin-top: 10px; font-size: 0.85em; text-align: center;">
+                        <i class="fas fa-exclamation-triangle"></i> <strong>Ollama AI unavailable</strong>
+                    </div>
+                `;
+                tipElement.innerHTML = tipContent;
+                tripDataCache.culturalTips = tipContent;
+                await apiCall(`/trips/${currentTripId}/cultural`, 'POST', { tips: tipContent });
+                isLoadingCulturalTips = false;
+                return;
+            }
+
+            try {
+                const prompt = `Provide 5-7 concise cultural tips for visiting ${trip.destination}. 
+
+Format each tip on a new line starting with "- " (dash and space).
+
+Include these categories:
+- Greetings: [custom]
+- Dress code: [guidance]  
+- Tipping: [practice]
+- Do: [important action]
+- Don't: [thing to avoid]
+- Religious sites: [etiquette]
+- General tip: [useful advice]
+
+Keep each tip to ONE short sentence. Start each line with "- "
+
+Example:
+- Greetings: A slight bow is customary when meeting people
+- Dress code: Cover shoulders and knees at temples
+- Tipping: Not expected in most restaurants`;
+
+                const aiResponse = await callOllama(prompt);
+                
+                if (!aiResponse) {
+                    throw new Error('Empty AI response');
+                }
+
+                let tipContent = '';
+                
+                const lines = aiResponse
+                    .split('\n')
+                    .map(line => line.trim())
+                    .filter(line => line.length > 0)
+                    .filter(line => !line.includes('```'))
+                    .filter(line => !line.toLowerCase().includes('here are'))
+                    .filter(line => !line.toLowerCase().includes('cultural tips'));
+                
+                if (lines.length > 0) {
+                    tipContent = '<ul style="margin: 10px 0; padding-left: 20px; line-height: 1.8;">';
+                    
+                    lines.forEach(line => {
+                        let cleanLine = line
+                            .replace(/^[-*•]\s*/, '')
+                            .replace(/^\d+\.\s*/, '')
+                            .trim();
+                        
+                        if (cleanLine.includes(':')) {
+                            const parts = cleanLine.split(':');
+                            const category = parts[0].trim();
+                            const content = parts.slice(1).join(':').trim();
+                            cleanLine = `<strong>${category}:</strong> ${content}`;
+                        }
+                        
+                        tipContent += `<li style="margin-bottom: 10px;">${cleanLine}</li>`;
+                    });
+                    
+                    tipContent += '</ul>';
+                    tipContent += '<br><em style="color: #667eea; font-size: 0.9em;"><i class="fas fa-robot"></i> Generated by AI</em>';
+                } else {
+                    throw new Error('Could not parse AI response into list');
+                }
+                
+                tripDataCache.culturalTips = tipContent;
+                await apiCall(`/trips/${currentTripId}/cultural`, 'POST', { tips: tipContent });
+                
+                tipElement.innerHTML = tipContent;
+                isLoadingCulturalTips = false;
+
+            } catch (error) {
+                const tipContent = `
+                    <ul style="margin: 10px 0; padding-left: 20px; line-height: 1.6;">
+                        <li style="margin-bottom: 10px;"><strong>Greetings:</strong> Research local greeting customs</li>
+                        <li style="margin-bottom: 10px;"><strong>Respect:</strong> Be respectful of local traditions</li>
+                        <li style="margin-bottom: 10px;"><strong>Awareness:</strong> Stay aware of your surroundings</li>
+                        <li style="margin-bottom: 10px;"><strong>Dress Code:</strong> Dress modestly and appropriately</li>
+                    </ul>
+                    <div style="background: #fff3cd; padding: 8px; border-radius: 5px; margin-top: 10px; font-size: 0.85em; text-align: center;">
+                        <i class="fas fa-exclamation-triangle"></i> <strong>AI Error</strong>
+                    </div>
+                `;
+                tipElement.innerHTML = tipContent;
+                tripDataCache.culturalTips = tipContent;
+                await apiCall(`/trips/${currentTripId}/cultural`, 'POST', { tips: tipContent });
+                isLoadingCulturalTips = false;
+            }
+        }
+
+        function displayJournalEntries(entries) {
+            const list = document.getElementById('journal-list');
+            list.innerHTML = '';
+            if (entries.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: #999;">No journal entries yet. Start writing about your trip!</p>';
+                return;
+            }
+            entries.forEach(entry => {
+                const el = document.createElement('div');
+                el.className = 'journal-entry';
+                const timestamp = new Date(entry.timestamp).toLocaleString();
+                el.innerHTML = `<p>${entry.text}</p><span class="timestamp">${timestamp} - ${entry.userName}</span>`;
+                list.appendChild(el);
+            });
+            list.scrollTop = list.scrollHeight;
+        }
+
+        function displayMembers(members) {
+            const list = document.querySelector('#summary-members .item-list');
+            list.innerHTML = '';
+            let userHasJoined = false;
+            members.forEach(member => {
+                if (member.name === currentUser) userHasJoined = true;
+                const item = document.createElement('div');
+                item.className = 'member-item';
+                item.innerHTML = `<i class="fas fa-user-circle"></i> <span>${member.name}</span>`;
+                list.appendChild(item);
+            });
+            document.getElementById('join-trip-btn').style.display = userHasJoined ? 'none' : 'block';
+        }
+
+        function displayShareLink(tripId) {
+            const link = `${window.location.origin}?trip=${tripId}`;
+            document.getElementById('share-link-input').value = link;
+        }
+
+        async function handleLogin() {
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+            
+            if (!username || !password) {
+                showError('login-error', 'Please fill in all fields');
+                return;
+            }
+
+            const result = await apiCall('/login', 'POST', { username, password });
+            
+            if (result.success) {
+                currentUser = username;
+                saveSession();
+                showTripSelection();
+            } else {
+                showError('login-error', result.message);
+            }
+        }
+
+        async function handleRegister() {
+            const username = document.getElementById('register-username').value.trim();
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            
+            if (!username || !password || !confirmPassword) {
+                showError('register-error', 'Please fill in all fields');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showError('register-error', 'Passwords do not match');
+                return;
+            }
+
+            const result = await apiCall('/register', 'POST', { username, password });
+            
+            if (result.success) {
+                document.getElementById('register-success').textContent = 'Registration successful! Redirecting...';
+                document.getElementById('register-success').classList.remove('hidden');
+                document.getElementById('register-error').classList.add('hidden');
+                setTimeout(() => showLogin(), 1500);
+            } else {
+                showError('register-error', result.message);
+            }
+        }
+
+        async function handleCreateTrip() {
+            const destination = document.getElementById('trip-destination-input').value.trim();
+            const date = document.getElementById('trip-date-input').value;
+            
+            if (!destination || !date) {
+                alert('Please enter a destination and a date.');
+                return;
+            }
+
+            if (!currentUser) {
+                currentUser = localStorage.getItem('currentUser');
+            }
+
+            const result = await apiCall('/trips', 'POST', { destination, date, owner: currentUser });
+            
+            if (result.success) {
+                currentTripId = result.tripId;
+                saveSession();
+                currentStep++;
+                showView('view-activity');
+                await loadActivities();
+            }
+        }
+
+        async function handleAddActivity() {
+            const name = document.getElementById('activity-name-input').value.trim();
+            const time = document.getElementById('activity-time-input').value;
+            
+            if (!name) return;
+
+            await apiCall(`/trips/${currentTripId}/activities`, 'POST', { name, time });
+            
+            document.getElementById('activity-name-input').value = '';
+            document.getElementById('activity-time-input').value = '';
+            
+            await loadActivities();
+        }
+
+        async function loadActivities() {
+            const activities = await apiCall(`/trips/${currentTripId}/activities`);
+            displayActivities(activities);
+        }
+
+        async function handleAddBudget() {
+            const name = document.getElementById('budget-name-input').value.trim();
+            const amount = parseFloat(document.getElementById('budget-amount-input').value);
+            
+            if (!name || !amount) return;
+
+            await apiCall(`/trips/${currentTripId}/budget`, 'POST', { name, amount });
+            
+            document.getElementById('budget-name-input').value = '';
+            document.getElementById('budget-amount-input').value = '';
+            
+            await loadBudgetItems();
+        }
+
+        async function loadBudgetItems() {
+            const items = await apiCall(`/trips/${currentTripId}/budget`);
+            displayBudgetItems(items);
+        }
+
+        async function handleSendJournal(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+            }
+            
+            navigationLocked = true;
+            
+            const input = document.getElementById('journal-input');
+            const text = input.value.trim();
+            
+            if (!text) {
+                navigationLocked = false;
+                return false;
+            }
+            if (!currentTripId) {
+                navigationLocked = false;
+                return false;
+            }
+
+            const button = document.getElementById('send-journal-btn');
+            button.disabled = true;
+            button.textContent = 'Saving...';
+
+            const savedStep = currentStep;
+            const savedTripId = currentTripId;
+            const savedUser= currentUser;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/trips/${currentTripId}/journal`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ 
+                        text, 
+                        userName: currentUser 
+                    })
+                });
+                
+                await response.json();
+                
+                currentStep = savedStep;
+                currentTripId = savedTripId;
+                currentUser = savedUser;
+                
+                input.value = '';
+                addJournalEntryToDOM(text, currentUser, new Date());
+                
+            } catch (error) {
+                console.error('Error saving journal entry:', error);
+                alert('Failed to save journal entry.');
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Add Entry';
+                navigationLocked = false;
+            }
+            
+            return false;
+        }
+
+        function addJournalEntryToDOM(text, userName, timestamp) {
+            const journalList = document.getElementById('journal-list');
+            
+            const noEntriesMsg = journalList.querySelector('p[style*="color: #999"]');
+            if (noEntriesMsg) {
+                noEntriesMsg.remove();
+            }
+            
+            const newEntry = document.createElement('div');
+            newEntry.className = 'journal-entry';
+            newEntry.innerHTML = `
+                <p>${text}</p>
+                <span class="timestamp">${timestamp.toLocaleString()} - ${userName}</span>
+            `;
+            
+            journalList.appendChild(newEntry);
+            journalList.scrollTop = journalList.scrollHeight;
+        }
+
+        async function loadJournalEntries() {
+            const entries = await apiCall(`/trips/${currentTripId}/journal`);
+            displayJournalEntries(entries);
+        }
+
+        async function handleJoinTrip() {
+            await apiCall(`/trips/${currentTripId}/members`, 'POST', { name: currentUser });
+            document.getElementById('join-trip-btn').style.display = 'none';
+            await loadDashboard();
+        }
+
+        async function loadDashboard() {
+            localStorage.setItem('isCreatingTrip', 'true');
+            
+            const members = await apiCall(`/trips/${currentTripId}/members`);
+            const activities = await apiCall(`/trips/${currentTripId}/activities`);
+            const budget = await apiCall(`/trips/${currentTripId}/budget`);
+            const trip = await apiCall(`/trips/${currentTripId}`);
+            
+            displayMembers(members);
+            
+            const activitiesList = document.querySelector('#summary-activities .item-list');
+            activitiesList.innerHTML = '';
+            if (activities.length === 0) {
+                activitiesList.innerHTML = '<p style="color: #999; text-align: center;">No activities yet</p>';
+            } else {
+                activities.forEach(activity => {
+                    const item = document.createElement('div');
+                    item.className = 'list-item';
+                    item.innerHTML = `<span>${activity.name}</span> <span>${activity.time || ''}</span>`;
+                    activitiesList.appendChild(item);
+                });
+            }
+            
+            const budgetList = document.querySelector('#summary-budget .item-list');
+            budgetList.innerHTML = '';
+            if (budget.length === 0) {
+                budgetList.innerHTML = '<p style="color: #999; text-align: center;">No budget items yet</p>';
+            } else {
+                let total = 0;
+                budget.forEach(item => {
+                    const el = document.createElement('div');
+                    el.className = 'list-item';
+                    el.innerHTML = `<span>${item.name}</span> <span>₱${item.amount.toFixed(2)}</span>`;
+                    budgetList.appendChild(el);
+                    total += item.amount;
+                });
+                
+                const totalEl = document.createElement('div');
+                totalEl.className = 'list-item';
+                totalEl.style.fontWeight = 'bold';
+                totalEl.style.borderTop = '2px solid #667eea';
+                totalEl.style.marginTop = '10px';
+                totalEl.style.paddingTop = '10px';
+                totalEl.innerHTML = `<span>Total</span> <span>₱${total.toFixed(2)}</span>`;
+                budgetList.appendChild(totalEl);
+            }
+            
+            const dashboardPackingContent = document.getElementById('dashboard-packing-content');
+            if (trip.packingSuggestions || tripDataCache.packingSuggestions) {
+                const suggestions = trip.packingSuggestions || tripDataCache.packingSuggestions;
+                dashboardPackingContent.innerHTML = '';
+                displayDashboardPackingSuggestions(dashboardPackingContent, suggestions);
+            } else {
+                dashboardPackingContent.innerHTML = '<p style="color: #999; text-align: center;">Packing suggestions will appear here after you complete the packing step</p>';
+            }
+            
+            const dashboardCulturalContent = document.getElementById('dashboard-cultural-content');
+            if (trip.culturalTips || tripDataCache.culturalTips) {
+                const tips = trip.culturalTips || tripDataCache.culturalTips;
+                dashboardCulturalContent.innerHTML = tips;
+            } else {
+                dashboardCulturalContent.innerHTML = '<p style="color: #999; text-align: center;">Cultural tips will appear here after you complete the cultural tips step</p>';
+            }
+            
+            await loadJournalEntries();
+        }
+
+        function displayDashboardPackingSuggestions(container, suggestions) {
+            const sections = [
+                { title: 'Essentials', items: suggestions.essentials || [] },
+                { title: 'Clothing', items: suggestions.clothing || [] },
+                { title: 'Accessories', items: suggestions.accessories || [] },
+                { title: 'Extras', items: suggestions.extras || [] }
+            ];
+
+            sections.forEach(section => {
+                if (section.items && section.items.length > 0) {
+                    const sectionDiv = document.createElement('div');
+                    sectionDiv.style.marginBottom = '15px';
+                    sectionDiv.innerHTML = `<h4 style="color: #667eea; margin-bottom: 8px;">${section.title}</h4>`;
+                    
+                    const itemsList = document.createElement('ul');
+                    itemsList.style.margin = '0';
+                    itemsList.style.paddingLeft = '20px';
+                    
+                    section.items.forEach(item => {
+                        const li = document.createElement('li');
+                        li.textContent = item;
+                        li.style.marginBottom = '5px';
+                        itemsList.appendChild(li);
+                    });
+                    
+                    sectionDiv.appendChild(itemsList);
+                    container.appendChild(sectionDiv);
+                }
+            });
+        }
+
+        async function navigate(direction) {
+    if (navigationLocked) {
+        return;
+    }
+    
+    const steps = ['view-trip', 'view-activity', 'view-budget', 'view-packing', 'view-alerts', 'view-email', 'view-dashboard'];
+    
+    // Move to next/previous step
+    currentStep += direction;
+    if (currentStep < 0 || currentStep >= steps.length) {
+        currentStep -= direction;
+        return;
+    }
+    
+    saveSession();
+    showView(steps[currentStep]);
+    
+    const nextView = steps[currentStep];
+    
+    // Load data for the new view
+    if (nextView === 'view-trip') {
+        if (currentTripId) {
+            const trip = await apiCall(`/trips/${currentTripId}`);
+            document.getElementById('trip-destination-input').value = trip.destination || '';
+            document.getElementById('trip-date-input').value = trip.date || '';
+        }
+    } else if (nextView === 'view-activity') {
+        await loadActivities();
+    } else if (nextView === 'view-budget') {
+        await loadBudgetItems();
+    } else if (nextView === 'view-packing') {
+        await displayPackingSuggestions();
+    } else if (nextView === 'view-alerts') {
+        await loadCulturalTip();
+    } else if (nextView === 'view-email') {
+        displayShareLink(currentTripId);
+    } else if (nextView === 'view-dashboard') {
+        await loadDashboard();
+    }
+}
+
+        // Event Listeners
+        document.addEventListener('submit', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }, true);
+        
+        document.getElementById('login-btn').addEventListener('click', handleLogin);
+        document.getElementById('register-btn').addEventListener('click', handleRegister);
+        document.getElementById('show-register').addEventListener('click', (e) => { e.preventDefault(); showRegister(); });
+        document.getElementById('show-login').addEventListener('click', (e) => { e.preventDefault(); showLogin(); });
+        document.getElementById('logout-btn').addEventListener('click', clearSession);
+        document.getElementById('logout-from-trips-btn').addEventListener('click', clearSession);
+        document.getElementById('home-btn').addEventListener('click', goHome);
+        document.getElementById('start-planning-btn').addEventListener('click', handleCreateTrip);
+        
+        document.getElementById('send-journal-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            handleSendJournal(e);
+            return false;
+        }, true);
+        
+        document.getElementById('join-trip-btn').addEventListener('click', handleJoinTrip);
+        document.getElementById('copy-link-btn').addEventListener('click', () => {
+            document.getElementById('share-link-input').select();
+            document.execCommand('copy');
+            alert('Link copied!');
+        });
+        
+        document.querySelectorAll('.next-btn').forEach(btn => btn.addEventListener('click', async () => {
+            await navigate(1);
+        }));
+        document.querySelectorAll('.prev-btn').forEach(btn => btn.addEventListener('click', async () => {
+            await navigate(-1);
+        }));
+        
+        document.getElementById('activity-name-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleAddActivity();
+            }
+        });
+        document.getElementById('activity-time-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleAddActivity();
+            }
+        });
+        document.getElementById('budget-name-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleAddBudget();
+            }
+        });
+        document.getElementById('budget-amount-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleAddBudget();
+            }
+        });
+        
+        document.getElementById('journal-input').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && e.ctrlKey) {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+                handleSendJournal(e);
+                return false;
+            }
+        }, true);
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', loadSession);
+    </script>
+</body>
+</html>
