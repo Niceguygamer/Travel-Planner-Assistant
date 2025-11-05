@@ -54,9 +54,11 @@ struct Trip {
     std::string culturalTips;
 };
 
+// Classes for managing users and trips
+
 class Database {
 private:
-    3333333:vector<User> users;
+    std::vector<User> users;
     std::vector<Trip> trips;
     std::string dataFile = "travel_data.json";
 
@@ -765,3 +767,4 @@ int main() {
     TravelAPI api;
     api.start(8080);
     return 0;
+}
